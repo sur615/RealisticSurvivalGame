@@ -1,0 +1,58 @@
+[gd_scene load_steps=11 format=3]
+
+[ext_resource type="Script" path="res://scripts/main.gd" id="1_main"]
+[ext_resource type="Script" path="res://scripts/world/world_generator.gd" id="2_world"]
+[ext_resource type="Script" path="res://scripts/environment/time_controller.gd" id="3_time"]
+[ext_resource type="Script" path="res://scripts/crafting/physical_crafting.gd" id="4_craft"]
+[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="5_player"]
+[ext_resource type="PackedScene" path="res://scenes/hud.tscn" id="6_hud"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_1"]
+sky_top_color = Color(0.22, 0.42, 0.78, 1)
+sky_horizon_color = Color(0.64, 0.76, 0.9, 1)
+ground_horizon_color = Color(0.64, 0.76, 0.9, 1)
+
+[sub_resource type="Sky" id="Sky_1"]
+sky_material = SubResource("ProceduralSkyMaterial_1")
+
+[sub_resource type="Environment" id="Environment_1"]
+background_mode = 2
+sky = SubResource("Sky_1")
+ambient_light_source = 2
+ambient_light_color = Color(0.5, 0.55, 0.65, 1)
+tonemap_mode = 3
+fog_enabled = true
+fog_light_color = Color(0.64, 0.76, 0.9, 1)
+fog_density = 0.007
+
+[node name="Main" type="Node3D"]
+script = ExtResource("1_main")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_1")
+
+[node name="Sun" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(-60, 35, 0)
+light_energy = 1.2
+shadow_enabled = true
+shadow_blur = 1.5
+directional_shadow_mode = 1
+directional_shadow_max_distance = 60.0
+
+[node name="Moon" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(120, 35, 0)
+light_color = Color(0.55, 0.65, 1, 1)
+light_energy = 0.0
+
+[node name="TimeController" type="Node" parent="."]
+script = ExtResource("3_time")
+
+[node name="World" type="Node3D" parent="."]
+script = ExtResource("2_world")
+
+[node name="Crafting" type="Node" parent="."]
+script = ExtResource("4_craft")
+
+[node name="Player" parent="." instance=ExtResource("5_player")]
+
+[node name="HUD" parent="." instance=ExtResource("6_hud")]
